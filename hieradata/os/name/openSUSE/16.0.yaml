@@ -1,5 +1,6 @@
 # hieradata/os/name/openSUSE/16.0.yaml
 
+pocketprotector::monitoring::librenms::fpmdir: /etc/php8/fpm/php-fpm.d/
 pocketprotector::monitoring::librenms::repositories:
   devel-languages-php:
     enabled: 1

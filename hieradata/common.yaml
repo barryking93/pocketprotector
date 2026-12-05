@@ -56,6 +56,13 @@ pocketprotector::monitoring::librenms::files:
     source: /opt/librenms/dist/librenms-scheduler.service
   '/etc/logrotate.d/librenms':
     source: /opt/librenms/misc/librenms.logrotate
+  '/opt/librenms':
+    owner: librenms
+    group: librenms
+    mode: '0755'
+pocketprotector::monitoring::librenms::templates:
+  "%{lookup('pocketprotector::monitoring::librenms::fpmdir')}/librenms.conf":
+    content: pocketprotector/monitoring/librenms/php-fpm.conf.erb
 
 pocketprotector::monitoring::nagios::client::exports:
   services:

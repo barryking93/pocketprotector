@@ -20,6 +20,7 @@ pocketprotector::gpu::nvidia::repository:
       name: nvidia.gpg
       source: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2604/x86_64/60DF8A40.pub
 
+pocketprotector::monitoring::librenms::fpmdir: /etc/php/8.5/fpm/pool.d/
 pocketprotector::monitoring::librenms::packages:
   acl:
     ensure: present 

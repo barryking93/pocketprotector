@@ -62,6 +62,8 @@ pocketprotector::fs::samba::server::winbind::services:
     ensure: running 
     enable: true
 
+pocketprotector::monitoring::librenms::socket: /run/php/php-fpm-librenms.sock
+
 pocketprotector::monitoring::nagios::client::configfile: /etc/nagios/nrpe.cfg
 pocketprotector::monitoring::nagios::client::pid: /run/nagios/nrpe.pid
 pocketprotector::monitoring::nagios::client::packages:
