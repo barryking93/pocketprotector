@@ -39,7 +39,8 @@ pocketprotector::monitoring::enable: true
 pocketprotector::monitoring::librenms::accounts:
   librenms:
     home: /opt/librenms
-    managehome: false
+    home_mode: '0755'
+    managehome: true 
     uid: '901'
     system: true
 pocketprotector::monitoring::librenms::acldirs:
@@ -56,10 +57,6 @@ pocketprotector::monitoring::librenms::files:
     source: /opt/librenms/dist/librenms-scheduler.service
   '/etc/logrotate.d/librenms':
     source: /opt/librenms/misc/librenms.logrotate
-  '/opt/librenms':
-    owner: librenms
-    group: librenms
-    mode: '0755'
 pocketprotector::monitoring::librenms::templates:
   "%{lookup('pocketprotector::monitoring::librenms::fpmdir')}/librenms.conf":
     content: pocketprotector/monitoring/librenms/php-fpm.conf.erb
