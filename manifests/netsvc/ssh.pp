@@ -1,7 +1,7 @@
 # manifests/netsvc/sshd.pp
 #
 
-class netsvc::ssh {
+class pocketprotector::netsvc::ssh {
 
   file {
     '/etc/ssh/sshd_config':
