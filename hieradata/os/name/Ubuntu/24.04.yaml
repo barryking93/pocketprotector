@@ -76,7 +76,7 @@ pocketprotector::netsvc::ntp::packages:
     ensure: present
 
 pocketprotector::netsvc::ssh::server::config:
-  KexAlgorithms: sntrup761x25519-sha512
+  KexAlgorithms: sntrup761x25519-sha512@openssh.com
 
 pocketprotector::puppet::puppetdb::database::managerepo: true
 pocketprotector::puppet::server::logdir: /var/log/puppetlabs/puppetserver
