@@ -249,6 +249,8 @@ pocketprotector::netsvc::ssh::server::enable: true
 pocketprotector::netsvc::ssh::server::config:
   KexAlgorithms: mlkem768x25519-sha256,sntrup761x25519-sha512
   AuthorizedKeysFile: .ssh/authorized_keys
+  UsePAM: yes
+  PasswordAuthentication: no
 pocketprotector::netsvc::ssh::server::svcname: ssh
 
 pocketprotector::puppet::git::branch: main

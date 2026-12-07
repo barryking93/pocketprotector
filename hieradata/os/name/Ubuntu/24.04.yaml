@@ -75,6 +75,9 @@ pocketprotector::netsvc::ntp::packages:
   'ntpdate':
     ensure: present
 
+pocketprotector::netsvc::ssh::server::config:
+  KexAlgorithms: sntrup761x25519-sha512
+
 pocketprotector::puppet::puppetdb::database::managerepo: true
 pocketprotector::puppet::server::logdir: /var/log/puppetlabs/puppetserver
 pocketprotector::puppet::server::pidfile: /var/run/puppetlabs/puppetserver/puppetserver.pid
