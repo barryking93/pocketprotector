@@ -82,6 +82,9 @@ pocketprotector::netsvc::ntp::services:
     enable: true
     #subscribe: File['/etc/ntp.conf']
 
+pocketprotector::netsvc::ssh::server::config:
+  Subsystem: /usr/lib/ssh/sftp-server
+
 pocketprotector::packages:
   python3-pyaml:
     ensure: present

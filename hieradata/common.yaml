@@ -1,5 +1,15 @@
 # hieradata/common.yaml
 
+lookup_options:
+  pocketprotector::monitoring::librenms::accounts:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+  pocketprotector::netsvc::ssh::server::config:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+
 pocketprotector::packages:
   tmux:
     ensure: installed
@@ -220,7 +230,6 @@ pocketprotector::netsvc::nginx::config::events:
   accept_mutex: on
   accept_mutex_delay: 500ms
   worker_connections: 1024
- 
 pocketprotector::netsvc::nginx::templates:
   '/etc/nginx/nginx.conf':
     content: pocketprotector/netsvc/nginx/nginx.conf.erb
@@ -232,10 +241,15 @@ pocketprotector::netsvc::ntp::cron:
     environment: PATH=/bin:/sbin:/usr/bin:/usr/sbin
     hour: '0'
     minute: '0'
-
 pocketprotector::netsvc::ntp::templates:
   '/etc/ntp.conf':
     content: pocketprotector/netsvc/ntp/ntp.conf.erb
+
+pocketprotector::netsvc::ssh::server::enable: true
+pocketprotector::netsvc::ssh::server::config:
+  KexAlgorithms: mlkem768x25519-sha256,sntrup761x25519-sha512
+  AuthorizedKeysFile: .ssh/authorized_keys
+pocketprotector::netsvc::ssh::server::svcname: ssh
 
 pocketprotector::puppet::git::branch: main
 pocketprotector::puppet::client::servicename: puppet
