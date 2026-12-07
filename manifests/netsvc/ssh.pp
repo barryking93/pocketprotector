@@ -5,7 +5,7 @@ class pocketprotector::netsvc::ssh {
 
   file {
     '/etc/ssh/sshd_config':
-      content => template('pocketprotector/netsvc/sshd_config.erb'),
+      content => template('pocketprotector/netsvc/ssh/sshd_config.erb'),
       mode    => '0644',
       notify  => Service[lookup('pocketprotector::netsvc::ssh::server::svcname')],
   }
