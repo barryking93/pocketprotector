@@ -15,7 +15,7 @@ Include /etc/ssh/sshd_config.d/*.conf
 #
 
 <% scope().call_function('lookup',["pocketprotector::netsvc::ssh::server::config"]).each do |sshdconf_name, sshdconf_val| -%>
-<%= sshdconf_name %> <%= sshd_val %>
+<%= sshdconf_name %> <%= sshdconf_val %>
 <% end -%>
 
 ##############################################
