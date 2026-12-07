@@ -83,6 +83,7 @@ pocketprotector::netsvc::ntp::services:
     #subscribe: File['/etc/ntp.conf']
 
 pocketprotector::netsvc::ssh::server::config:
+  KexAlgorithms: sntrup761x25519-sha512@openssh.com
   Subsystem: /usr/lib/ssh/sftp-server
 
 pocketprotector::packages:
