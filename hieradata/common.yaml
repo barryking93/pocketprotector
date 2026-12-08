@@ -252,10 +252,11 @@ pocketprotector::netsvc::ntp::templates:
 
 pocketprotector::netsvc::ssh::server::enable: true
 pocketprotector::netsvc::ssh::server::config:
-  KexAlgorithms: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+  AcceptEnv LANG LC_* COLORTERM NOCOLOR
   AuthorizedKeysFile: .ssh/authorized_keys
-  UsePAM: 'yes'
+  KexAlgorithms: mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
   PasswordAuthentication: 'no'
+  UsePAM: 'yes'
 pocketprotector::netsvc::ssh::server::svcname: ssh
 
 pocketprotector::puppet::git::branch: main
