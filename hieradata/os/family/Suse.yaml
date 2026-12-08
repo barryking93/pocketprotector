@@ -87,7 +87,7 @@ pocketprotector::netsvc::ntp::services:
 
 pocketprotector::netsvc::ssh::server::config:
   KexAlgorithms: sntrup761x25519-sha512@openssh.com
-  Subsystem: /usr/lib/ssh/sftp-server
+  Subsystem: /usr/libexec/ssh/sftp-server
 
 pocketprotector::packages:
   python3-pyaml:
