@@ -254,7 +254,7 @@ pocketprotector::netsvc::ssh::server::enable: true
 pocketprotector::netsvc::ssh::server::config:
   AcceptEnv: 'LANG LC_* COLORTERM NOCOLOR'
   AuthorizedKeysFile: .ssh/authorized_keys
-  Ciphers: 'chacha20-poly1305@1305@openssh.com,aes256-gcm@openssh.com'
+  Ciphers: 'chacha20-poly1305@openssh.com,aes256-gcm@openssh.com'
   KexAlgorithms: 'mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com'
   PasswordAuthentication: 'no'
   UsePAM: 'yes'
