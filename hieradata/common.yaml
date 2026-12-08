@@ -1,5 +1,20 @@
 # hieradata/common.yaml
 
+lookup_options:
+  pocketprotector::accounts:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+  pocketprotector::netsvc::ssh::server::config:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+  pocketprotector::roles::assigned:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+      knockout_prefix: '--'
+
 pocketprotector::packages:
   tmux:
     ensure: installed
@@ -39,7 +54,8 @@ pocketprotector::monitoring::enable: true
 pocketprotector::monitoring::librenms::accounts:
   librenms:
     home: /opt/librenms
-    managehome: false
+    home_mode: '0755'
+    managehome: true 
     uid: '901'
     system: true
 pocketprotector::monitoring::librenms::acldirs:
@@ -205,6 +221,9 @@ pocketprotector::mta::opendkim::packages:
 pocketprotector::mta::opendkim::user: opendkim
 pocketprotector::mta::opendkim::servicename: opendkim
 
+pocketprotector::mta::postfix::config:
+  smtpd_tls_protocols: '>=TLSv1.2'
+  smtp_tls_protocols: '>=TLSv1.2'
 pocketprotector::mta::postfix::packages:
   postfix:
     ensure: present
@@ -216,7 +235,6 @@ pocketprotector::netsvc::nginx::config::events:
   accept_mutex: on
   accept_mutex_delay: 500ms
   worker_connections: 1024
- 
 pocketprotector::netsvc::nginx::templates:
   '/etc/nginx/nginx.conf':
     content: pocketprotector/netsvc/nginx/nginx.conf.erb
@@ -228,10 +246,19 @@ pocketprotector::netsvc::ntp::cron:
     environment: PATH=/bin:/sbin:/usr/bin:/usr/sbin
     hour: '0'
     minute: '0'
-
 pocketprotector::netsvc::ntp::templates:
   '/etc/ntp.conf':
     content: pocketprotector/netsvc/ntp/ntp.conf.erb
+
+pocketprotector::netsvc::ssh::server::enable: true
+pocketprotector::netsvc::ssh::server::config:
+  AcceptEnv: 'LANG LC_* COLORTERM NOCOLOR'
+  AuthorizedKeysFile: .ssh/authorized_keys
+  Ciphers: 'chacha20-poly1305@openssh.com,aes256-gcm@openssh.com'
+  KexAlgorithms: 'mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com'
+  PasswordAuthentication: 'no'
+  UsePAM: 'yes'
+pocketprotector::netsvc::ssh::server::svcname: ssh
 
 pocketprotector::puppet::git::branch: main
 pocketprotector::puppet::client::servicename: puppet

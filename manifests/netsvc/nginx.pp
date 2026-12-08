@@ -4,9 +4,7 @@
 #
 
 class pocketprotector::netsvc::nginx {
-  if lookup('pocketprotector::netsvc::nginx', undef, 'deep', false) {
-    include nginx
-  }
+  include nginx
 }
 
 

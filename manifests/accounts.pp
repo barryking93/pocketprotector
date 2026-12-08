@@ -21,6 +21,7 @@ define pocketprotector::accounts::parse (
           comment                  => lookup("${usersyaml}.${username}.comment", undef, 'first', undef),
           ensure                   => lookup("${usersyaml}.${username}.ensure", undef, 'first', undef),
           home                     => lookup("${usersyaml}.${username}.home", undef, 'first', "/home/${username}"),
+          home_mode                => lookup("${usersyaml}.${username}.home_mode", undef, 'first', undef),
           gid                      => lookup("${usersyaml}.${username}.gid", undef, 'first', undef),
           group                    => lookup("${usersyaml}.${username}.group", undef, 'deep', undef),
           groups                   => lookup("${usersyaml}.${username}.groups", undef, 'deep', undef),
@@ -30,6 +31,7 @@ define pocketprotector::accounts::parse (
           password                 => lookup("pocketprotector::passwords.${username}", undef, 'first', '!!'),
           shell                    => lookup("${usersyaml}.${username}.shell", undef, 'first', '/bin/bash'),
           sshkeys                  => lookup("${usersyaml}.${username}.sshkeys", Array[String], 'deep', []),
+          system                   => lookup("${usersyaml}.${username}.system", undef, 'deep', undef),
           uid                      => lookup("${usersyaml}.${username}.uid", undef, 'first', undef),
       }
     }

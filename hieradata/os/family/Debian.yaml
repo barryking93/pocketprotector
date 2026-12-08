@@ -62,6 +62,9 @@ pocketprotector::fs::samba::server::winbind::services:
     ensure: running 
     enable: true
 
+pocketprotector::monitoring::librenms::listengroup: www-data
+pocketprotector::monitoring::librenms::socket: /run/php/php-fpm-librenms.sock
+
 pocketprotector::monitoring::nagios::client::configfile: /etc/nagios/nrpe.cfg
 pocketprotector::monitoring::nagios::client::pid: /run/nagios/nrpe.pid
 pocketprotector::monitoring::nagios::client::packages:
@@ -136,7 +139,6 @@ pocketprotector::netsvc::nginx::config:
   user: www-data
   virthost_location: /etc/nginx/sites-available
   virthost_symdir: /etc/nginx/sites-enabled
-
 pocketprotector::netsvc::nginx::packages:
   nginx:
     ensure: present
@@ -145,18 +147,20 @@ pocketprotector::netsvc::nginx::services:
     ensure: running
     enable: true
 
-pocketprotector::packages::provider: apt
+pocketprotector::netsvc::ssh::server::config:
+  Subsystem:  sftp /usr/lib/openssh/sftp-server
 
-pocketprotector::packages::updates::apt::unattendedupgrade::reboot: "true"
-pocketprotector::packages::updates::apt::unattendedupgrade::time: "02:00"  
+pocketprotector::packages::provider: apt
 
 pocketprotector::packages::updates::apt::files::templates:
   '/etc/apt/apt.conf.d/50unattended-upgrades':
     content: pocketprotector/packages/updates/50unattended-upgrades.erb
-
 pocketprotector::packages::updates::apt::packages:
   unattended-upgrades:
     ensure: present
+pocketprotector::packages::updates::apt::unattendedupgrade::reboot: 'true'
+pocketprotector::packages::updates::apt::unattendedupgrade::rebootwithusers: 'true'
+pocketprotector::packages::updates::apt::unattendedupgrade::time: '02:00'
 
 pocketprotector::puppet::client::packages:
   openvox-agent:

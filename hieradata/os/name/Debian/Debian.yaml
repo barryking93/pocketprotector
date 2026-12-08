@@ -41,6 +41,7 @@ pocketprotector::packages::updates::apt::unattendedupgrades::allowedorigins:
   - "origin=Debian,codename=${distro_codename},label=Debian"
   - "origin=Debian,codename=${distro_codename},label=Debian-Security"
   - "origin=Debian,codename=${distro_codename}-security,label=Debian-Security"
+  - "origin=Vox Pupuli"
 
 pocketprotector::puppet::puppetdb::globals::confdir: /etc/puppet
 pocketprotector::puppet::puppetdb::confdir: /etc/puppetdb

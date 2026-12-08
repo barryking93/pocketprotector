@@ -39,17 +39,13 @@ pocketprotector::etc::hosts:
     - 'ff02::1  ipv6-allnodes'
     - 'ff02::2  ipv6-allrouters'
 
-pocketprotector::hpc::slurm::client::templates:
-  '/etc/sysconfig/slurmd':
-    content: pocketprotector/hpc/client/defaults.erb
-
-pocketprotector::netsvc::ntp::packages:
-  'ntp':
-    ensure: present
-
 pocketprotector::fs::nfs::base:
   nfs-client:
     ensure: present
+
+pocketprotector::hpc::slurm::client::templates:
+  '/etc/sysconfig/slurmd':
+    content: pocketprotector/hpc/client/defaults.erb
 
 pocketprotector::monitoring::librenms::packages:
   acl:
@@ -114,6 +110,7 @@ pocketprotector::monitoring::librenms::packages:
     ensure: present
   traceroute:
     ensure: present
+pocketprotector::monitoring::librenms::socket: /run/php-fpm/php-fpm-librenms.sock
 
 pocketprotector::monitoring::nagios::client::configfile: /etc/nrpe.cfg
 pocketprotector::monitoring::nagios::client::pid: /run/nrpe/nrpe.pid
@@ -127,6 +124,10 @@ pocketprotector::monitoring::nagios::service::client: nrpe
 
 pocketprotector::monitoring::snmp::packages:
   net-snmp:
+    ensure: present
+
+pocketprotector::netsvc::ntp::packages:
+  'ntp':
     ensure: present
 
 pocketprotector::packages:
@@ -143,6 +144,7 @@ pocketprotector::packages::repositories:
     gpgkey: 'https://apt.voxpupuli.org/openvox-keyring.gpg'
     enabled: 1
     autorefresh: 1
+    auto_import_keys: true
     gpgcheck: 1
     type: 'rpm-md'    
   sle-debug-non-oss:

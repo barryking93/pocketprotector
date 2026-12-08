@@ -8,7 +8,7 @@ class pocketprotector::monitoring::librenms {
       if lookup('pocketprotector::monitoring::librenms::mariadb',undef,'deep',false) {} else {
         include pocketprotector::db::mariadb
       }
-      include nginx
+      include pocketprotector::netsvc::nginx
       include pocketprotector::utils::git
 
       pocketprotector::packages::parse{'pocketprotector::monitoring::librenms::packages':}
@@ -39,11 +39,23 @@ class pocketprotector::monitoring::librenms {
       }
 
       pocketprotector::files::parse{'pocketprotector::monitoring::librenms::files':}
+      pocketprotector::files::templates::parse{'pocketprotector::monitoring::librenms::templates':}
+
+      $fpmdir = lookup('pocketprotector::monitoring::librenms::fpmdir')
+
+      file {
+        "${fpmdir}/librenms.conf":
+          content => template('pocketprotector/monitoring/librenms/php-fpm.conf.erb'),
+          notify  => Service[lookup('pocketprotector::monitoring::librenms::php-fpm::servicename')];
+      }
 
       service {
         'librenms-scheduler.timer':
           enable => true,
-          ensure => true,
+          ensure => true;
+        lookup('pocketprotector::monitoring::librenms::php-fpm::servicename'):
+          enable => true,
+          ensure => true;
       }
     }
     default: {}

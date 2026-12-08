@@ -9,6 +9,9 @@ pocketprotector::netsvc::ntp::packages:
   chrony:
     ensure: present
 
+pocketprotector::netsvc::ssh::server::config:
+  Subsystem:  sftp /usr/lib/ssh/sftp-server
+
 pocketprotector::packages::provider: pacman
 
 pocketprotector::puppet::client::packages:
