@@ -31,6 +31,7 @@ define pocketprotector::accounts::parse (
           password                 => lookup("pocketprotector::passwords.${username}", undef, 'first', '!!'),
           shell                    => lookup("${usersyaml}.${username}.shell", undef, 'first', '/bin/bash'),
           sshkeys                  => lookup("${usersyaml}.${username}.sshkeys", Array[String], 'deep', []),
+          system                   => lookup("${usersyaml}.${username}.system", undef, 'deep', undef),
           uid                      => lookup("${usersyaml}.${username}.uid", undef, 'first', undef),
       }
     }
