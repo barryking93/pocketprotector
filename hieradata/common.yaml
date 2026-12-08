@@ -1,7 +1,7 @@
 # hieradata/common.yaml
 
 lookup_options:
-  pocketprotector::monitoring::librenms::accounts:
+  pocketprotector::accounts:
     merge:
       strategy: deep
       merge_hash_arrays: true
@@ -9,6 +9,11 @@ lookup_options:
     merge:
       strategy: deep
       merge_hash_arrays: true
+  pocketprotector::roles::assigned:
+    merge:
+      strategy: deep
+      merge_hash_arrays: true
+      knockout_prefix: '--'
 
 pocketprotector::packages:
   tmux:
