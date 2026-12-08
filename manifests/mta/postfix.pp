@@ -4,7 +4,7 @@ define pocketprotector::mta::postfix::parse (
     String $postfixyaml = $name,
 ){
     if lookup($postfixyaml, undef, 'deep', false) {
-        lookup($postfixyaml, undef, 'deep', undef).each |String $postconfvar, String $postconfval| {
+        lookup($postfixyaml, merge => {'strategy' => 'deep', 'merge_hash_arrays' => true, 'knockout_prefix' => '--'}).each |String $postconfvar, String $postconfval| {
             #notify {"pocketprotector::mta::postfix::parse: debug postfix config for ${postconfvar}":}
 
             if $postconfval != '' {
