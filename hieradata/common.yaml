@@ -72,9 +72,6 @@ pocketprotector::monitoring::librenms::files:
     source: /opt/librenms/dist/librenms-scheduler.service
   '/etc/logrotate.d/librenms':
     source: /opt/librenms/misc/librenms.logrotate
-pocketprotector::monitoring::librenms::templates:
-  "%{lookup('pocketprotector::monitoring::librenms::fpmdir')}/librenms.conf":
-    content: pocketprotector/monitoring/librenms/php-fpm.conf.erb
 
 pocketprotector::monitoring::nagios::client::exports:
   services:

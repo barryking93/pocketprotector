@@ -82,6 +82,7 @@ pocketprotector::monitoring::librenms::packages:
     ensure: present
   traceroute: 
     ensure: present
+pocketprotector::monitoring::librenms::php-fpm::servicename: php8.5-fpm
 
 pocketprotector::netsvc::ntp::packages:
   'ntpsec':
