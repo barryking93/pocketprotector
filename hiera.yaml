@@ -4,9 +4,11 @@ defaults:  # Used for any hierarchy level that omits these keys.
   data_hash: yaml_data  # Use the built-in YAML backend.
 
 hierarchy:
-  - name: "normal data: per os family, common"
-    paths:
-      - "os/family/%{facts.os.family}.yaml"
-      - "os/name/%{facts.os.name}/%{facts.os.name}.yaml"
-      - "os/name/%{facts.os.name}/%{facts.os.release.full}.yaml"
-      - "common.yaml"
+  - name: "defaults by OS release version"
+    path: "os/name/%{facts.os.name}/%{facts.os.release.full}.yaml"
+  - name: "defaults by OS name"
+    path: "os/name/%{facts.os.name}/%{facts.os.name}.yaml"
+  - name: "defaults by OS family"
+    path: "os/family/%{facts.os.family}.yaml"
+  - name: "common defaults"
+    path: "common.yaml"
