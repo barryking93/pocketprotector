@@ -8,7 +8,7 @@ class pocketprotector::roles {
   if lookup('pocketprotector::roles',undef,'deep',false) {
     if lookup('pocketprotector::roles::assigned',undef,'deep',false) {
       lookup('pocketprotector::roles::assigned').each | String $rolename | {
-        lookup("pocketprotector::roles.${rolename}", 'strategy' => 'deep', 'merge_hash_arrays' => true, 'knockout_prefix' => '--').each | String $roletype, Hash $roletypehash | {
+        lookup("pocketprotector::roles.${rolename}", merge => {'strategy' => 'deep', 'merge_hash_arrays' => true, 'knockout_prefix' => '--'}).each | String $roletype, Hash $roletypehash | {
           case $roletype {
             'accounts': {
               pocketprotector::accounts::parse{"pocketprotector::roles.${rolename}.accounts":}
