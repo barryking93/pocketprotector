@@ -221,6 +221,9 @@ pocketprotector::mta::opendkim::packages:
 pocketprotector::mta::opendkim::user: opendkim
 pocketprotector::mta::opendkim::servicename: opendkim
 
+pocketprotector::mta::postfix::config:
+  smtpd_tls_protocols: >=TLSv1.2
+  smtp_tls_protocols: >=TLSv1.2
 pocketprotector::mta::postfix::packages:
   postfix:
     ensure: present
