@@ -1,6 +1,8 @@
 # hieradata/os/family/Debian.yaml
 #
 
+pocketprotector::accounts::admingroup: sudo
+
 pocketprotector::db::mariadb::packages:
   mariadb-server:
     ensure: present

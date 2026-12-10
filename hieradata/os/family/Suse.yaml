@@ -1,5 +1,7 @@
 # hieradata/os/family/Suse.yaml
 
+pocketprotector::accounts::admingroup: wheel
+
 pocketprotector::db::mariadb::packages:
   mariadb:
     ensure: present

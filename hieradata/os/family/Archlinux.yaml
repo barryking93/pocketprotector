@@ -1,6 +1,8 @@
 # hierdata/os/family/Archlinux.yaml
 #
 
+pocketprotector::accounts::admingroup: wheel
+
 pocketprotector::monitoring::snmp::packages:
   net-snmp:
     ensure: present
