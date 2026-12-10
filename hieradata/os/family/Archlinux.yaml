@@ -11,6 +11,7 @@ pocketprotector::netsvc::ntp::packages:
 
 pocketprotector::netsvc::ssh::server::config:
   Subsystem:  sftp /usr/lib/ssh/sftp-server
+pocketprotector::netsvc::ssh::server::svcname: sshd
 
 pocketprotector::packages::provider: pacman
 
