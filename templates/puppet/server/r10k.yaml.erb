@@ -9,6 +9,6 @@
 :sources:
   # This will clone the git repository and instantiate an environment per
   # branch in <%= scope().call_function('lookup',['pocketprotector::puppet::prefix::cfg']) %>/code/environments
-  :my-org:
+  :my-pocket:
     remote: '<%= scope().call_function('lookup',['pocketprotector::puppet::server::git::url']) %>'
     basedir: '<%= scope().call_function('lookup',['pocketprotector::puppet::prefix::code']) %>/environments'
