@@ -4,7 +4,7 @@ pocketprotector::exec:
   'check if reboot required':
     command: '/usr/local/sbin/rebootcheck'
 
-pocketprotector::file:
+pocketprotector::files:
   '/usr/local/sbin/rebootcheck':
     content: '/usr/bin/test -f /var/run/reboot-required && echo "Ubuntu reports that a reboot is required"'
 
