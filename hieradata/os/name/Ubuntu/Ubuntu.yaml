@@ -1,5 +1,14 @@
 # hieradata/os/name/Ubuntu/Ubuntu.yaml
 
+pocketprotector::exec:
+  'check if reboot required':
+    command: '/usr/bin/true'
+    onlyif: '/usr/bin/test -f /var/run/reboot-required'
+    notify: Exec['log if reboot required']
+  'log if reboot required':
+    refreshonly: true
+    command: '/usr/bin/echo "Ubuntu reports that a reboot is required"'
+
 pocketprotector::hpc::slurm::client::templates:
   '/etc/default/slurmd':
     content: pocketprotector/hpc/client/defaults.erb
