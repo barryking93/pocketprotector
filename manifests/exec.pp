@@ -22,6 +22,7 @@ define pocketprotector::exec::parse (
           creates     => lookup("${execyaml}.${execname}.creates", undef, 'deep', undef),
           cwd         => lookup("${execyaml}.${execname}.cwd", undef, 'deep', undef),
           environment => lookup("${execyaml}.${execname}.environment", undef, 'deep', undef),
+          logoutput   => lookup("${execyaml}.${execname}.logoutput", undef, 'deep', undef), 
           onlyif      => lookup("${execyaml}.${execname}.onlyif", undef, 'deep', undef),
           path        => lookup("${execyaml}.${execname}.path", undef, 'deep', undef),
           provider    => lookup("${execyaml}.${execname}.provider", undef, 'deep', undef),
