@@ -7,6 +7,7 @@ pocketprotector::exec:
 pocketprotector::files:
   '/usr/local/sbin/rebootcheck':
     content: '/usr/bin/test -f /var/run/reboot-required && echo "Ubuntu reports that a reboot is required"'
+    mode: '0700'
 
 pocketprotector::hpc::slurm::client::templates:
   '/etc/default/slurmd':
