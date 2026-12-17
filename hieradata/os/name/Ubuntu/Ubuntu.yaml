@@ -3,6 +3,7 @@
 pocketprotector::exec:
   'check if reboot required':
     command: '/usr/local/sbin/rebootcheck'
+    onlyif: '/usr/bin/test -f /var/run/reboot-required'
     logoutput: true
 
 pocketprotector::files:
